@@ -1,0 +1,127 @@
+﻿@page "/"
+
+<PageTitle>Battleisles</PageTitle>
+
+<div class="shell-page">
+    <div class="shell-stat-row" aria-label="Top stats">
+        @foreach (var stat in TopStats)
+        {
+            <section class="shell-stat-card">
+                <svg class="shell-stat-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="@stat.Path" />
+                </svg>
+                <span class="shell-stat-label">@stat.Label</span>
+            </section>
+        }
+    </div>
+
+    <div class="shell-board">
+        <aside class="shell-action-column" aria-label="Left controls">
+            @foreach (var action in LeftActions)
+            {
+                <button class="shell-action-button"
+                        type="button"
+                        title="@action.Title"
+                        aria-label="@action.Title"
+                        data-action-id="@action.Id"
+                        data-action-side="@action.Side"
+                        onclick="@($"return window.wasmshellShell.trigger('{action.Id}', '{action.Side}')")">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="@action.Path" />
+                    </svg>
+                </button>
+            }
+        </aside>
+
+        <section class="shell-center-panel" aria-label="BattleIsles game viewport">
+            <div class="shell-viewport-frame">
+                <iframe id="battleisles-frame"
+                        class="shell-game-frame"
+                        src="/battleisles/index.html"
+                        title="BattleIsles game viewport"
+                        loading="eager"
+                        allow="autoplay; fullscreen"></iframe>
+            </div>
+        </section>
+
+        <aside class="shell-action-column" aria-label="Right controls">
+            @foreach (var action in RightActions)
+            {
+                <button class="shell-action-button"
+                        type="button"
+                        title="@action.Title"
+                        aria-label="@action.Title"
+                        data-action-id="@action.Id"
+                        data-action-side="@action.Side"
+                        onclick="@($"return window.wasmshellShell.trigger('{action.Id}', '{action.Side}')")">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="@action.Path" />
+                    </svg>
+                </button>
+            }
+        </aside>
+    </div>
+
+    <div class="shell-stat-row" aria-label="Bottom stats">
+        @foreach (var stat in BottomStats)
+        {
+            <section class="shell-stat-card">
+                <svg class="shell-stat-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="@stat.Path" />
+                </svg>
+                <span class="shell-stat-label">@stat.Label</span>
+            </section>
+        }
+    </div>
+</div>
+
+@code {
+    private static readonly ShellStat[] TopStats =
+    [
+        new("stat1", "M12 3 20 7v10l-8 4-8-4V7Z"),
+        new("stat2", "M4 5h16v4H4Zm2 6h12v8H6Z"),
+        new("stat3", "M12 2 21 12 12 22 3 12Z"),
+        new("stat4", "M5 4h14v14H5Zm3 3v8h8V7Z"),
+        new("stat5", "M12 3 4 7v10l8 4 8-4V7Zm0 3.2 4 1.8v5.9L12 16l-4-2.1V8Z")
+    ];
+
+    private static readonly ShellStat[] BottomStats =
+    [
+        new("stat6", "M4 6h16v3H4Zm0 5h10v3H4Zm0 5h16v3H4Z"),
+        new("stat7", "M12 2a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"),
+        new("stat8", "M13 2 4 14h5l-1 8 9-12h-5l1-8Z"),
+        new("stat9", "M3 12 12 3l9 9-9 9-9-9Zm9-4.2L7.8 12 12 16.2 16.2 12Z"),
+        new("stat10", "M5 5h14v14H5Zm7 2.5A4.5 4.5 0 1 0 16.5 12 4.5 4.5 0 0 0 12 7.5Z")
+    ];
+
+    private static readonly ShellAction[] LeftActions =
+    [
+        new("left-1", "Left control 1", "left", "M12 2 21 12 12 22 3 12Z"),
+        new("left-2", "Left control 2", "left", "M4 5h7l-2 3 5 4-5 4 2 3H4l5-7Z"),
+        new("left-3", "Left control 3", "left", "M13 2 4 14h5l-1 8 9-12h-5l1-8Z"),
+        new("left-4", "Left control 4", "left", "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"),
+        new("left-5", "Left control 5", "left", "M7 3h10l4 9-4 9H7L3 12Z"),
+        new("left-6", "Left control 6", "left", "M12 4 20 8v8l-8 4-8-4V8Z"),
+        new("left-7", "Left control 7", "left", "M4 12 12 4l8 8-8 8-8-8Zm8-3.2L8.8 12 12 15.2 15.2 12Z"),
+        new("left-8", "Left control 8", "left", "M5 5h14v14H5Zm3 3v8h8V8Z"),
+        new("left-9", "Left control 9", "left", "M12 3 4 7v10l8 4 8-4V7Zm0 3.1 4.5 2.2v5.4L12 16l-4.5-2.3V8.3Z"),
+        new("left-10", "Left control 10", "left", "M12 2 6 6v12l6 4 6-4V6Zm-2 6h4v8h-4Z")
+    ];
+
+    private static readonly ShellAction[] RightActions =
+    [
+        new("right-1", "Right control 1", "right", "M12 3 21 8v8l-9 5-9-5V8Z"),
+        new("right-2", "Right control 2", "right", "M6 4h12v4h-4v12h-4V8H6Z"),
+        new("right-3", "Right control 3", "right", "M5 7h14v10H5Zm3-4h8v3H8Zm0 15h8v3H8Z"),
+        new("right-4", "Right control 4", "right", "M12 2 2 8l10 14L22 8Zm0 5.3L17.2 9 12 16.2 6.8 9Z"),
+        new("right-5", "Right control 5", "right", "M4 6h16v3H4Zm0 5h10v3H4Zm0 5h16v3H4Z"),
+        new("right-6", "Right control 6", "right", "M3 12 12 3l9 9-9 9-9-9Zm9-4.2L7.8 12 12 16.2 16.2 12Z"),
+        new("right-7", "Right control 7", "right", "M5 4h14v5h-3v11H8V9H5Z"),
+        new("right-8", "Right control 8", "right", "M12 2 3 5v6c0 5 3.8 8.7 9 11 5.2-2.3 9-6 9-11V5Zm0 4 4 2v3.8c0 3.3-2.2 5.9-4 7.1-1.8-1.2-4-3.8-4-7.1V8Z"),
+        new("right-9", "Right control 9", "right", "M4 4h16v16H4Zm2.5 2.5v11h11v-11Z"),
+        new("right-10", "Right control 10", "right", "M12 2 4 6v12l8 4 8-4V6Zm0 2.6 5 2.1v10.1l-5 2.5-5-2.5V6.7Z")
+    ];
+
+    private sealed record ShellStat(string Label, string Path);
+    private sealed record ShellAction(string Id, string Title, string Side, string Path);
+}

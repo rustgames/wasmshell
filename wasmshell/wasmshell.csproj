@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+    <BattleIslesProjectDir>$(MSBuildProjectDirectory)/../../battleisles/</BattleIslesProjectDir>
+    <BattleIslesDistDir>$(MSBuildProjectDirectory)/wwwroot/battleisles/</BattleIslesDistDir>
+    <TrunkExecutable Condition="'$(TrunkExecutable)' == ''">trunk</TrunkExecutable>
+  </PropertyGroup>
+
+  <ItemGroup Condition="Exists('$(BattleIslesProjectDir)Cargo.toml')">
+    <BattleIslesInputs Include="$(BattleIslesProjectDir)Cargo.toml;$(BattleIslesProjectDir)index.html;$(BattleIslesProjectDir)rust-toolchain.toml" />
+    <BattleIslesInputs Include="$(BattleIslesProjectDir)assets/**/*" />
+    <BattleIslesInputs Include="$(BattleIslesProjectDir)build/web/**/*" />
+    <BattleIslesInputs Include="$(BattleIslesProjectDir)crates/**/*" />
+    <BattleIslesInputs Include="$(BattleIslesProjectDir)src/**/*" />
+  </ItemGroup>
+
+  <Target Name="BuildBattleIslesBundle"
+          BeforeTargets="Build"
+          Condition="Exists('$(BattleIslesProjectDir)Cargo.toml')"
+          Inputs="@(BattleIslesInputs)"
+          Outputs="$(BattleIslesDistDir).buildstamp">
+    <RemoveDir Directories="$(BattleIslesDistDir)" Condition="Exists('$(BattleIslesDistDir)')" />
+    <MakeDir Directories="$(BattleIslesDistDir)" />
+    <Exec WorkingDirectory="$(BattleIslesProjectDir)"
+          Command="NO_COLOR=false &quot;$(TrunkExecutable)&quot; build --release --dist &quot;$(BattleIslesDistDir)&quot; --public-url /battleisles/" />
+    <Touch Files="$(BattleIslesDistDir).buildstamp" AlwaysCreate="true" />
+  </Target>
+
+</Project>
